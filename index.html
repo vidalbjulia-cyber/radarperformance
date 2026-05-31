@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Radar de Performance Cultural | help!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:
+  #FFFFFF;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:780px;
+  background:white;
+  border-radius:30px;
+  padding:38px;
+  box-shadow:0 25px 70px rgba(0,0,0,0.25);
+  position:relative;
+  overflow:hidden;
+}
+
+.top-bar{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:8px;
+  background:
+  linear-gradient(90deg,#FF6B00,#5D1AA3);
+}
+
+.logo{
+  text-align:center;
+  margin-bottom:22px;
+}
+
+.logo img{
+  width:190px;
+  max-width:100%;
+}
+
+.subtitle{
+  text-align:center;
+  color:#555;
+  line-height:1.8;
+  margin-bottom:30px;
+  font-size:15px;
+}
+
+.subtitle strong{
+
+  color:#FF6B00;
+
+  font-size:36px;
+
+  font-weight:800;
+
+  display:block;
+
+  margin-bottom:14px;
+
+  line-height:1.2;
+
+  letter-spacing:-1px;
+
+}
+
+.progress-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+
+.progress-header span{
+  font-size:14px;
+  font-weight:bold;
+  color:#666;
+}
+
+.progress-container{
+  width:100%;
+  height:14px;
+  background:#ECECEC;
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:35px;
+}
+
+.progress-bar{
+  width:0%;
+  height:100%;
+  background:
+  linear-gradient(90deg,#FF6B00,#5D1AA3);
+  transition:0.3s ease;
+}
+
+.question{
+  animation:fade .3s ease;
+}
+
+@keyframes fade{
+
+  from{
+    opacity:0;
+    transform:translateY(8px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+.question-tag{
+  display:inline-block;
+  background:#F3ECFF;
+  color:#5D1AA3;
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+
+.question h2{
+  font-size:28px;
+  color:#222;
+  line-height:1.5;
+  margin-bottom:28px;
+}
+
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.option{
+  border:none;
+  background:#FAFAFA;
+  border:2px solid transparent;
+  padding:18px;
+  border-radius:18px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.2s;
+  text-align:left;
+  color:#333;
+  font-weight:500;
+}
+
+.option:hover{
+  background:white;
+  border-color:#FF6B00;
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(0,0,0,0.08);
+}
+
+.result{
+  display:none;
+}
+
+.result-top{
+  text-align:center;
+}
+
+.score{
+  font-size:62px;
+  font-weight:900;
+  color:#2B0057;
+  margin-bottom:10px;
+}
+
+.level{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:999px;
+  background:
+  linear-gradient(90deg,#FF6B00,#5D1AA3);
+  color:white;
+  font-weight:bold;
+  margin-bottom:22px;
+}
+
+.result h2{
+  text-align:center;
+  font-size:34px;
+  color:#222;
+  margin-bottom:18px;
+}
+
+.description{
+  color:#555;
+  line-height:1.9;
+  margin-bottom:28px;
+  text-align:left;
+}
+
+.pillars{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+  margin-bottom:28px;
+}
+
+.pillar-card{
+  background:#FAFAFA;
+  border-radius:20px;
+  padding:22px;
+}
+
+.pillar-card h3{
+  margin-bottom:12px;
+  color:#2B0057;
+}
+
+.pillar-card p{
+  color:#555;
+  line-height:1.8;
+  font-size:15px;
+}
+
+.percent{
+  font-size:28px;
+  font-weight:900;
+  color:#FF6B00;
+  margin-bottom:8px;
+}
+
+.bar{
+  width:100%;
+  height:10px;
+  background:#EAEAEA;
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.bar-fill{
+  height:100%;
+  background:
+  linear-gradient(90deg,#FF6B00,#5D1AA3);
+}
+
+.insights{
+  background:#FAFAFA;
+  border-radius:22px;
+  padding:25px;
+  margin-top:22px;
+}
+
+.insights h3{
+  color:#5D1AA3;
+  margin-bottom:16px;
+}
+
+.insights ul{
+  padding-left:18px;
+  line-height:1.9;
+  color:#444;
+}
+
+.download-btn{
+
+  width:100%;
+  margin-top:25px;
+  border:none;
+  padding:18px;
+  border-radius:18px;
+  background:
+  linear-gradient(90deg,#FF6B00,#5D1AA3);
+
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.download-btn:hover{
+  transform:scale(1.02);
+}
+
+.restart{
+  width:100%;
+  margin-top:14px;
+  border:none;
+  padding:16px;
+  border-radius:18px;
+  background:#F2F2F2;
+  color:#333;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.footer{
+  margin-top:22px;
+  text-align:center;
+  color:#888;
+  font-size:12px;
+  line-height:1.6;
+}
+
+@media(max-width:700px){
+
+  .container{
+    padding:26px;
+  }
+
+  .question h2{
+    font-size:22px;
+  }
+
+  .score{
+    font-size:48px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="top-bar"></div>
+
+<div class="logo">
+
+<img src="https://cdn.cookielaw.org/logos/dcd0512b-df2a-43f4-92db-d3e5b753eedb/019c8fb7-1e8c-7942-a1ce-d0193d5a72f3/7a0e7786-193f-42b5-b118-db8fc403d186/help!_loja_de_cre%E2%95%A0%C3%BCdito_1.png">
+
+</div>
+
+<div class="subtitle">
+
+<strong>Radar de Performance Cultural</strong><br><br>
+
+Descubra em menos de 5 minutos o nível de maturidade da sua operação.<br>
+
+O diagnóstico avalia como mentalidade, comportamento e produtividade impactam a performance da equipe e a sustentabilidade dos resultados.
+
+</div>
+
+<div class="progress-header">
+
+<span id="progressText">
+Pergunta 1 de 12
+</span>
+
+<span id="remainingText">
+Faltam 11
+</span>
+
+</div>
+
+<div class="progress-container">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div id="quiz"></div>
+
+<div class="result" id="result">
+
+<div class="result-top">
+
+<div class="score" id="score"></div>
+
+<div class="level" id="level"></div>
+
+<h2>📊 Diagnóstico Executivo</h2>
+
+</div>
+
+<p class="description" id="description"></p>
+
+<div class="pillars">
+
+<div class="pillar-card">
+
+<h3>🧠 Mentalidade</h3>
+
+<div class="percent" id="mindsetPercent"></div>
+
+<p>
+Avalia protagonismo, visão de resultado,
+abertura ao aprendizado e responsabilidade.
+</p>
+
+<div class="bar">
+<div class="bar-fill" id="mindsetBar"></div>
+</div>
+
+</div>
+
+<div class="pillar-card">
+
+<h3>⚙️ Comportamento</h3>
+
+<div class="percent" id="behaviorPercent"></div>
+
+<p>
+Avalia consistência operacional,
+execução, colaboração e disciplina.
+</p>
+
+<div class="bar">
+<div class="bar-fill" id="behaviorBar"></div>
+</div>
+
+</div>
+
+<div class="pillar-card">
+
+<h3>📈 Produtividade</h3>
+
+<div class="percent" id="productivityPercent"></div>
+
+<p>
+Avalia acompanhamento de resultados,
+foco, eficiência e sustentabilidade da performance.
+</p>
+
+<div class="bar">
+<div class="bar-fill" id="productivityBar"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="insights">
+
+<h3>🎯 Plano de ação sugerido</h3>
+
+<ul id="tips"></ul>
+
+</div>
+
+<button class="download-btn" onclick="window.print()">
+
+📄 Baixar diagnóstico em PDF
+
+</button>
+
+<button class="restart" onclick="restartQuiz()">
+
+Refazer diagnóstico
+
+</button>
+
+<div class="footer">
+
+Diagnóstico inspirado em modelos de maturidade cultural,
+performance comercial e desenvolvimento organizacional.
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+pillar:"Mentalidade",
+text:"A equipe demonstra senso de responsabilidade sobre os próprios resultados?",
+type:"mindset"
+},
+
+{
+pillar:"Mentalidade",
+text:"Os colaboradores demonstram abertura para feedbacks e aprendizado contínuo?",
+type:"mindset"
+},
+
+{
+pillar:"Mentalidade",
+text:"A equipe entende claramente o impacto das próprias ações nos resultados da operação?",
+type:"mindset"
+},
+
+{
+pillar:"Mentalidade",
+text:"Existe postura de protagonismo diante dos desafios da rotina comercial?",
+type:"mindset"
+},
+
+{
+pillar:"Comportamento",
+text:"As rotinas comerciais acontecem com consistência e organização?",
+type:"behavior"
+},
+
+{
+pillar:"Comportamento",
+text:"Existe alinhamento entre discurso, execução e acompanhamento da liderança?",
+type:"behavior"
+},
+
+{
+pillar:"Comportamento",
+text:"A equipe compartilha boas práticas e aprendizados entre si?",
+type:"behavior"
+},
+
+{
+pillar:"Comportamento",
+text:"Os combinados operacionais são realmente aplicados no dia a dia?",
+type:"behavior"
+},
+
+{
+pillar:"Produtividade",
+text:"Os indicadores são utilizados para tomada de decisão comercial?",
+type:"productivity"
+},
+
+{
+pillar:"Produtividade",
+text:"A operação consegue manter performance sem depender apenas de ações emergenciais?",
+type:"productivity"
+},
+
+{
+pillar:"Produtividade",
+text:"Existe acompanhamento contínuo da evolução dos resultados?",
+type:"productivity"
+},
+
+{
+pillar:"Produtividade",
+text:"A cultura da equipe contribui para uma performance sustentável?",
+type:"productivity"
+}
+
+];
+
+const options = [
+
+{ text:"Nunca", value:1 },
+{ text:"Raramente", value:2 },
+{ text:"Às vezes", value:3 },
+{ text:"Frequentemente", value:4 },
+{ text:"Sempre", value:5 }
+
+];
+
+let currentQuestion = 0;
+
+let totalScore = 0;
+
+let mindsetScore = 0;
+let behaviorScore = 0;
+let productivityScore = 0;
+
+const quiz = document.getElementById("quiz");
+
+const progressBar = document.getElementById("progressBar");
+
+function loadQuestion(){
+
+const q = questions[currentQuestion];
+
+quiz.innerHTML = `
+
+<div class="question">
+
+<div class="question-tag">
+
+${q.pillar}
+
+</div>
+
+<h2>
+
+${q.text}
+
+</h2>
+
+<div class="options">
+
+${options.map(option => `
+
+<button class="option"
+onclick="selectOption(${option.value}, '${q.type}')">
+
+${option.text}
+
+</button>
+
+`).join("")}
+
+</div>
+
+</div>
+
+`;
+
+updateProgress();
+
+}
+
+function selectOption(value, type){
+
+totalScore += value;
+
+if(type === "mindset"){
+mindsetScore += value;
+}
+
+if(type === "behavior"){
+behaviorScore += value;
+}
+
+if(type === "productivity"){
+productivityScore += value;
+}
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+
+loadQuestion();
+
+}else{
+
+showResult();
+
+}
+
+}
+
+function updateProgress(){
+
+const progress =
+(currentQuestion / questions.length) * 100;
+
+progressBar.style.width = progress + "%";
+
+document.getElementById("progressText").innerText =
+`Pergunta ${currentQuestion + 1} de ${questions.length}`;
+
+document.getElementById("remainingText").innerText =
+`Faltam ${questions.length - currentQuestion - 1}`;
+
+}
+
+function showResult(){
+
+quiz.style.display = "none";
+
+document.getElementById("result").style.display = "block";
+
+progressBar.style.width = "100%";
+
+const mindsetPercent =
+Math.round((mindsetScore / 20) * 100);
+
+const behaviorPercent =
+Math.round((behaviorScore / 20) * 100);
+
+const productivityPercent =
+Math.round((productivityScore / 20) * 100);
+
+document.getElementById("mindsetPercent").innerText =
+mindsetPercent + "%";
+
+document.getElementById("behaviorPercent").innerText =
+behaviorPercent + "%";
+
+document.getElementById("productivityPercent").innerText =
+productivityPercent + "%";
+
+document.getElementById("mindsetBar").style.width =
+mindsetPercent + "%";
+
+document.getElementById("behaviorBar").style.width =
+behaviorPercent + "%";
+
+document.getElementById("productivityBar").style.width =
+productivityPercent + "%";
+
+let level = "";
+let description = "";
+let tips = [];
+
+if(totalScore <= 24){
+
+level = "🌱 Nível Inicial";
+
+description = `
+A operação ainda apresenta baixa maturidade cultural e depende fortemente de ações reativas e direcionamento constante.
+Existem oportunidades importantes para fortalecer protagonismo, alinhamento operacional e previsibilidade da performance.
+`;
+
+tips = [
+"Fortalecer cultura de responsabilidade e protagonismo",
+"Criar rituais consistentes de acompanhamento",
+"Definir indicadores prioritários da operação",
+"Aumentar clareza sobre metas e expectativas",
+"Desenvolver maior disciplina operacional"
+];
+
+}
+
+else if(totalScore <= 38){
+
+level = "🔄 Nível em Desenvolvimento";
+
+description = `
+A operação demonstra evolução positiva e sinais de construção cultural,
+mas ainda existem inconsistências entre discurso, execução e acompanhamento.
+O próximo passo é transformar boas práticas em cultura contínua.
+`;
+
+tips = [
+"Padronizar rituais e acompanhamentos",
+"Estimular autonomia com responsabilidade",
+"Fortalecer cultura de feedback",
+"Ampliar tomada de decisão baseada em dados",
+"Desenvolver consistência operacional"
+];
+
+}
+
+else if(totalScore <= 50){
+
+level = "🚀 Nível Estratégico";
+
+description = `
+A equipe demonstra boa maturidade cultural,
+clareza operacional e acompanhamento consistente da performance.
+A liderança já influencia comportamento e resultados de forma estruturada.
+`;
+
+tips = [
+"Aprimorar inteligência operacional",
+"Fortalecer multiplicadores internos",
+"Expandir visão estratégica da equipe",
+"Ampliar compartilhamento de boas práticas",
+"Desenvolver maior autonomia operacional"
+];
+
+}
+
+else{
+
+level = "🏆 Alta Performance";
+
+description = `
+A operação demonstra forte cultura de performance,
+alto alinhamento comportamental e maturidade na gestão dos resultados.
+Existe equilíbrio entre execução, desenvolvimento e sustentabilidade operacional.
+`;
+
+tips = [
+"Sustentar cultura de excelência",
+"Investir em inovação e melhoria contínua",
+"Desenvolver benchmarking interno",
+"Fortalecer inteligência de performance",
+"Transformar líderes em referências culturais"
+];
+
+}
+
+document.getElementById("score").innerText =
+Math.round((totalScore / 60) * 100) + "%";
+
+document.getElementById("level").innerText =
+level;
+
+document.getElementById("description").innerText =
+description;
+let pillarAnalysis = "";
+
+pillarAnalysis += `
+<br><br>
+
+<strong>🧠 Mentalidade:</strong><br>
+`;
+
+if(mindsetPercent <= 40){
+
+pillarAnalysis += `
+A equipe ainda demonstra baixa autonomia e dependência elevada da liderança.
+Existe oportunidade para fortalecer protagonismo, senso de responsabilidade e visão de resultado.
+`;
+
+}else if(mindsetPercent <= 70){
+
+pillarAnalysis += `
+A operação apresenta sinais positivos de comprometimento,
+mas ainda existem oscilações de alinhamento e protagonismo diante dos desafios.
+`;
+
+}else{
+
+pillarAnalysis += `
+A equipe demonstra maturidade comportamental,
+autonomia e forte senso de responsabilidade sobre os resultados.
+`;
+
+}
+
+pillarAnalysis += `
+
+<br><br>
+
+<strong>⚙️ Comportamento:</strong><br>
+`;
+
+if(behaviorPercent <= 40){
+
+pillarAnalysis += `
+As rotinas operacionais ainda apresentam inconsistências importantes,
+impactando previsibilidade e alinhamento da execução.
+`;
+
+}else if(behaviorPercent <= 70){
+
+pillarAnalysis += `
+A equipe já possui práticas consistentes,
+mas ainda existem oportunidades para fortalecer disciplina operacional e padronização.
+`;
+
+}else{
+
+pillarAnalysis += `
+A operação demonstra consistência operacional,
+boa execução e alinhamento entre discurso e prática.
+`;
+
+}
+
+pillarAnalysis += `
+
+<br><br>
+
+<strong>📈 Produtividade:</strong><br>
+`;
+
+if(productivityPercent <= 40){
+
+pillarAnalysis += `
+Os resultados ainda dependem muito de ações emergenciais e acompanhamento constante,
+indicando baixa previsibilidade operacional.
+`;
+
+}else if(productivityPercent <= 70){
+
+pillarAnalysis += `
+A operação demonstra evolução na gestão da performance,
+mas ainda pode ampliar eficiência e sustentabilidade dos resultados.
+`;
+
+}else{
+
+pillarAnalysis += `
+A equipe demonstra boa maturidade na gestão dos indicadores,
+com acompanhamento consistente e performance sustentável.
+`;
+
+}
+
+document.getElementById("description").innerHTML =
+description + pillarAnalysis;
+
+document.getElementById("tips").innerHTML =
+
+`
+<p style="margin-bottom:18px; line-height:1.9; color:#555;">
+
+O foco principal neste momento deve ser fortalecer a consistência operacional,
+o alinhamento da equipe e a transformação de boas práticas em rotina contínua.
+Pequenos ajustes de acompanhamento, clareza de expectativas e gestão por indicadores tendem a gerar ganhos rápidos de previsibilidade e performance.
+
+</p>
+
+${tips.map(tip => `<li>${tip}</li>`).join("")}
+`;
+
+}
+
+function restartQuiz(){
+
+currentQuestion = 0;
+
+totalScore = 0;
+
+mindsetScore = 0;
+behaviorScore = 0;
+productivityScore = 0;
+
+quiz.style.display = "block";
+
+document.getElementById("result").style.display = "none";
+
+loadQuestion();
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+
+</html>
